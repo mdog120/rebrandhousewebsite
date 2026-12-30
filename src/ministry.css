@@ -1,0 +1,65 @@
+.kids-page{--yellow:#ffdc59;--black:#152b50;--off:#f0f7ff;background:#fffaf0;overflow-x:clip}
+.kids-page .kids-intro{background:#fffaf0}
+.kids-page .kids-photo-story{background:#1756bb;color:white}
+.kids-page .kids-values{background:#efe8ff}
+.kids-page .kids-value-list article:nth-child(1) span{background:#ffcb73;color:#152b50}
+.kids-page .kids-value-list article:nth-child(2) span{background:#c7a8ff;color:#152b50}
+.kids-page .kids-value-list article:nth-child(3) span{background:#8fe4d2;color:#152b50}
+.kids-page .kids-cta{background:#8fe4d2;color:#152b50}
+.kids-page .kids-hero .button{border-radius:30px;box-shadow:5px 5px 0 #152b50}
+.kids-game{padding:90px 9vw;background:radial-gradient(circle at 8% 10%,#ffdb7680 0 90px,transparent 92px),radial-gradient(circle at 95% 90%,#b9a0ed70 0 140px,transparent 142px),#e9f8ff}
+.kids-game-heading{display:flex;justify-content:space-between;gap:30px;align-items:end;max-width:1050px;margin:0 auto 34px}
+.kids-game h2{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.055em}
+.kids-game-heading>p{max-width:300px;line-height:1.7;font-size:16px}
+.memory-game{max-width:760px;margin:auto;background:white;border:2px solid #152b50;border-radius:28px;padding:30px;box-shadow:10px 10px 0 #a5d8ee}
+.memory-toolbar{display:flex;gap:22px;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap}
+.memory-toolbar p{margin:0;font-size:14px}.memory-toolbar strong{font-size:20px;display:block}
+.memory-reset{background:#ffdc59;border:2px solid #152b50;color:#152b50;border-radius:22px;padding:11px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.memory-board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.memory-card{aspect-ratio:1;border:2px solid #152b50;border-radius:18px;background:#1756bb;color:white;font:700 clamp(30px,5vw,48px) 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 #152b50;transition:transform .15s,background .15s}
+.memory-card:nth-child(3n+2){background:#8c4fbe}.memory-card:nth-child(3n){background:#bd3c67}
+.memory-card:hover:not(:disabled){transform:translateY(-3px)}
+.memory-card.is-flipped{background:#fff2bd;color:#152b50}
+.memory-card.is-matched{background:#c7f2d7;color:#152b50;box-shadow:none;border-color:#3b8b62;cursor:default}
+.memory-card:focus-visible,.memory-reset:focus-visible{outline:4px solid #e35630;outline-offset:4px}
+.memory-status{min-height:3em;margin:26px 0 0;text-align:center;line-height:1.6;font-size:15px}
+.memory-board.is-complete{outline:5px solid #76c997;outline-offset:8px;border-radius:15px}
+.worship-page{--yellow:#dfcafa;--black:#20152e;--off:#f5f0fa}
+.worship-page .worship-gallery{background:#dfcafa}.worship-page .worship-cta{background:#29183d}
+.team-page{--yellow:#f5c4a4;--black:#38271e;--off:#fbf2eb}
+.team-page .team-steps{background:#fbf2eb}.team-page .team-cta{background:#f5c4a4}
+.outreach-page{--yellow:#bce1c8;--black:#14392e;--off:#eff5e9}
+.outreach-page .outreach-intro{background:#eff5e9}.outreach-page .outreach-story{background:#bce1c8}
+.hub-page{--yellow:#b6ef60;--black:#142333;--off:#e9eff9}
+.hub-page .hub-intro{background:#eef3ff}.hub-page .hub-gather{background:#b6ef60}.hub-page .hub-cta{background:#142333;color:#b6ef60}
+.hub-page .hub-cta .button{background:#b6ef60;color:#142333}
+.amen-page{--yellow:#f5c39a;--black:#39271f;--off:#fff6eb;background:#fff6eb}
+.amen-page .ministry-hero{background:#f5c39a}.amen-page .content-body{background:#fff6eb}
+.guest-page{--yellow:#a9d9ea;--black:#153948;--off:#f0f7fa}
+.guest-page .fellowship{background:#e4f1f7}.guest-page .guest-cta{background:#a9d9ea}
+.expression-page{--yellow:#91e1e8;--black:#101d2c;--off:#edf5fa}
+.expression-page .expression-hero{background:#101d2c;color:white}
+.music-page{--yellow:#f2bb7b;--black:#241e1b;--off:#f8f1e8}
+.music-page .music-details{background:#f2bb7b}
+.women-page{--yellow:#f4b8d0;--black:#501b36;--off:#fff1f6;background:#fff8fb;color:#501b36}
+.women-page .header{background:#fff8fb}
+.women-hero{position:relative;padding:105px 9vw 95px;overflow:hidden;background:radial-gradient(ellipse at 95% 90%,#e382aa 0 17%,transparent 17.3%),radial-gradient(ellipse at 88% 0,#ffdce9 0 28%,transparent 28.3%),#f4b8d0}
+.women-hero h1{position:relative;max-width:850px;font-size:clamp(62px,9vw,130px);line-height:.94;letter-spacing:-.07em;margin:0 0 28px}
+.women-hero h1 i{font-family:'Playfair Display',serif}
+.women-hero>p:not(.eyebrow){position:relative;max-width:520px;line-height:1.7;font-size:18px}
+.women-hero .button{position:relative;margin-top:20px;border-radius:30px;background:#501b36;color:#fff8fb}
+.women-story{padding:85px 9vw;display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.women-story h2,.women-values h2{font:600 clamp(42px,5vw,68px)/1 'Playfair Display',serif;letter-spacing:-.04em;margin:0 0 25px}
+.women-story p,.women-values p{line-height:1.8;font-size:16px}
+.women-flower{min-height:320px;border-radius:50% 50% 42% 58%;background:radial-gradient(ellipse at 50% 65%,#f5d3e0 0 20%,transparent 20.5%),radial-gradient(ellipse at 25% 35%,#e382aa 0 28%,transparent 28.5%),radial-gradient(ellipse at 75% 35%,#e382aa 0 28%,transparent 28.5%),#fce8f0;display:grid;place-items:center;font:600 34px/1.2 'Playfair Display',serif;text-align:center;padding:50px}
+.women-values{padding:75px 9vw;background:#fce8f0}
+.women-values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin-top:35px}
+.women-values h3{font-size:27px;letter-spacing:-.04em}
+.women-page .content-contact{background:#f4b8d0}
+.bible-page{--yellow:#bde8df;--black:#193f3c;--off:#edf8f5}
+.refill-page{--yellow:#d7c2ef;--black:#2f2045;--off:#f5effb}
+.prayer-page{--yellow:#edb294;--black:#512b25;--off:#fff2eb}
+.community-page{--yellow:#dbe7ae;--black:#324328;--off:#f5f8ed}
+.expression-page .button.yellow,.hub-page .button.yellow,.outreach-page .button.yellow,.team-page .button.yellow,.guest-page .button.yellow{color:var(--black)}
+@media(max-width:760px){.kids-game{padding:65px 25px}.kids-game-heading{display:block}.kids-game-heading>p{max-width:none;margin:24px 0}.memory-game{padding:20px 16px;border-radius:20px;box-shadow:6px 6px 0 #a5d8ee}.memory-board{gap:10px;grid-template-columns:repeat(3,1fr)}.memory-card{border-radius:13px;min-height:68px}.memory-toolbar{gap:12px}.memory-toolbar strong{font-size:18px}.women-hero{padding:75px 27px}.women-story{display:block;padding:65px 27px}.women-flower{margin-top:30px;min-height:260px}.women-values{padding:65px 27px}.women-values-grid{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){.memory-card{transition:none}}
