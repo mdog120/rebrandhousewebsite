@@ -105,3 +105,32 @@ document.querySelectorAll('a[href]').forEach((link) => link.addEventListener('cl
   pageFade.classList.add('is-active');
   window.setTimeout(() => { window.location.href = destination.href; }, 260);
 }));
+
+// Blend iPhone Safari safe areas and overscroll with each page's header and footer colors.
+const header = document.querySelector('.header');
+const footer = document.querySelector('footer');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const isTransparent = (color) => !color || color === 'transparent' || color === 'rgba(0, 0, 0, 0)';
+const headerBg = header ? getComputedStyle(header).backgroundColor : '';
+const topBg = !isTransparent(headerBg) ? headerBg : (themeMeta ? themeMeta.content : '#ffffff');
+const bottomBg = footer ? getComputedStyle(footer).backgroundColor : getComputedStyle(document.body).backgroundColor;
+document.documentElement.style.background = `linear-gradient(to bottom, ${topBg} 0%, ${topBg} 50%, ${bottomBg} 50%, ${bottomBg} 100%)`;
+
+const syncHeaderSafeArea = () => {
+  if (!header) return;
+  const mobile = window.matchMedia('(max-width: 760px)').matches;
+  header.style.paddingTop = 'env(safe-area-inset-top)';
+  header.style.height = 'auto';
+  header.style.minHeight = mobile
+    ? 'calc(72px + env(safe-area-inset-top))'
+    : 'calc(88px + env(safe-area-inset-top))';
+  if (nav) nav.style.top = mobile ? '100%' : '';
+};
+
+syncHeaderSafeArea();
+window.addEventListener('resize', syncHeaderSafeArea);
+
+if (footer) {
+  const baseBottom = getComputedStyle(footer).paddingBottom || '24px';
+  footer.style.paddingBottom = `calc(${baseBottom} + env(safe-area-inset-bottom))`;
+}
