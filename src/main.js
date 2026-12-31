@@ -86,25 +86,29 @@ document.querySelectorAll('[data-blog-filter]').forEach((button) => {
   });
 });
 
-const pageFade = document.createElement('div');
-pageFade.className = 'page-fade';
-pageFade.classList.add('is-loading');
-document.body.append(pageFade);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const supportsNativePageTransitions = 'startViewTransition' in document;
 
-requestAnimationFrame(() => requestAnimationFrame(() => pageFade.classList.remove('is-loading')));
+if (!prefersReducedMotion && !supportsNativePageTransitions) {
+  const pageFade = document.createElement('div');
+  pageFade.className = 'page-fade is-loading';
+  document.body.append(pageFade);
 
-document.querySelectorAll('a[href]').forEach((link) => link.addEventListener('click', (event) => {
-  const destination = new URL(link.href, window.location.href);
-  const isInternalPage = destination.origin === window.location.origin
-    && ['http:', 'https:'].includes(destination.protocol)
-    && destination.pathname !== window.location.pathname;
-  if (!isInternalPage || event.defaultPrevented || event.button !== 0
-    || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-    || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-  event.preventDefault();
-  pageFade.classList.add('is-active');
-  window.setTimeout(() => { window.location.href = destination.href; }, 260);
-}));
+  requestAnimationFrame(() => requestAnimationFrame(() => pageFade.classList.remove('is-loading')));
+
+  document.querySelectorAll('a[href]').forEach((link) => link.addEventListener('click', (event) => {
+    const destination = new URL(link.href, window.location.href);
+    const isInternalPage = destination.origin === window.location.origin
+      && ['http:', 'https:'].includes(destination.protocol)
+      && destination.pathname !== window.location.pathname;
+    if (!isInternalPage || event.defaultPrevented || event.button !== 0
+      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+      || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    event.preventDefault();
+    pageFade.classList.add('is-active');
+    window.setTimeout(() => { window.location.href = destination.href; }, 260);
+  }));
+}
 
 // Blend iPhone Safari safe areas and overscroll with each page's header and footer colors.
 const header = document.querySelector('.header');
